@@ -1,0 +1,698 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Skin Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&family=Space+Mono&display=swap');
+
+:root{
+  --paper:#fdf6e3; --card:#fffdf4; --ink:#3a2f12; --ink-soft:#8a7a4a; --line:#ecdfa8; --sel:#fbf0c4;
+  --cleanse:#6b8a2e; --tone:#c98a12; --treat:#9c6b12; --brighten:#d99a1d; --hydrate:#3a8a8f; --seal:#b8860b;
+  --pill:#f6e9b8; --warn:#a3453f; --warn-bg:#f6e4df;
+  --scrim:rgba(58,47,18,0.45); --shadow:0 1px 2px rgba(58,47,18,0.1);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#1c1708; --card:#262010; --ink:#f5ecc6; --ink-soft:#c2b170; --line:#453a1a; --sel:#352c12;
+  --cleanse:#a9d16a; --tone:#eec15f; --treat:#e3b45c; --brighten:#f0c25a; --hydrate:#6fc3c8; --seal:#e0b84a;
+  --pill:#352c12; --warn:#e8a19a; --warn-bg:#402b27;
+  --scrim:rgba(0,0,0,0.6); --shadow:0 1px 2px rgba(0,0,0,0.3); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#1c1708; --card:#262010; --ink:#f5ecc6; --ink-soft:#c2b170; --line:#453a1a; --sel:#352c12;
+  --cleanse:#a9d16a; --tone:#eec15f; --treat:#e3b45c; --brighten:#f0c25a; --hydrate:#6fc3c8; --seal:#e0b84a;
+  --pill:#352c12; --warn:#e8a19a; --warn-bg:#402b27;
+  --scrim:rgba(0,0,0,0.6); --shadow:0 1px 2px rgba(0,0,0,0.3); color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Source Sans 3',sans-serif;-webkit-font-smoothing:antialiased;}
+body{padding-bottom:60px;}
+
+.topbar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:14px 16px 10px;
+}
+.brand{
+  font-family:'Fraunces',serif;
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:0.01em;
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+}
+.brand .sub{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+}
+
+.periodpicker{
+  display:flex;gap:8px;margin-top:12px;
+}
+.period-btn{
+  flex:1;
+  font-family:'Fraunces',serif;
+  font-size:13.5px;
+  font-weight:500;
+  padding:9px 4px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink-soft);
+  cursor:pointer;
+  text-align:center;
+}
+.period-btn.active{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
+
+.cardwrap{padding:16px;max-width:640px;margin:0 auto;}
+.cardhead{margin-bottom:14px;}
+.theme{
+  font-family:'Fraunces',serif;
+  font-size:26px;
+  font-weight:600;
+  line-height:1.1;
+}
+.goal{
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-top:6px;
+  line-height:1.4;
+}
+.goal b{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.1em;
+  color:var(--ink);
+  margin-right:6px;
+}
+
+.rail{
+  display:flex;
+  gap:12px;
+}
+.rail-track{
+  width:14px;
+  flex:0 0 14px;
+  position:relative;
+}
+.rail-line{
+  position:absolute;left:6px;top:8px;bottom:8px;width:1.5px;
+  background:var(--line);
+}
+.steps{flex:1;display:flex;flex-direction:column;gap:10px;}
+
+.step{
+  background:var(--card);
+  border-radius:10px;
+  border:1px solid var(--line);
+  padding:11px 13px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.step::before{
+  content:'';
+  position:absolute;left:-19px;top:16px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--dot,var(--ink-soft));
+  border:2px solid var(--paper);
+}
+.step[data-cat="cleanse"]{--dot:var(--cleanse); border-left:3px solid var(--cleanse);}
+.step[data-cat="tone"]{--dot:var(--tone); border-left:3px solid var(--tone);}
+.step[data-cat="treat"]{--dot:var(--treat); border-left:3px solid var(--treat);}
+.step[data-cat="brighten"]{--dot:var(--brighten); border-left:3px solid var(--brighten);}
+.step[data-cat="hydrate"]{--dot:var(--hydrate); border-left:3px solid var(--hydrate);}
+.step[data-cat="seal"]{--dot:var(--seal); border-left:3px solid var(--seal);}
+
+.step-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.step-name{font-weight:600;font-size:14.5px;}
+.step-tag{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+.step-product{
+  font-size:13.5px;
+  color:var(--ink-soft);
+  margin-top:4px;
+  line-height:1.4;
+  cursor:pointer;
+  border-bottom:1px dashed transparent;
+}
+.step-product:active{border-bottom-color:var(--ink-soft);}
+.step-note{
+  font-size:12px;
+  color:var(--ink-soft);
+  margin-top:6px;
+  line-height:1.4;
+  padding-top:6px;
+  border-top:1px dashed var(--line);
+}
+.step-note b{color:var(--ink);}
+
+.step-controls{
+  display:flex;gap:6px;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.step-ctrl-btn{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  padding:5px 9px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink-soft);
+  cursor:pointer;
+}
+.step-ctrl-btn:disabled{
+  opacity:0.3;
+  cursor:default;
+}
+.step-ctrl-btn:not(:disabled):active{
+  background:var(--line);
+}
+.step-delete-btn{
+  margin-left:auto;
+  color:var(--tone);
+  border-color:var(--tone);
+}
+
+.legend{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin:18px 0 6px;
+  padding:10px 12px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink-soft);font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:0.04em;}
+.legend-dot{width:7px;height:7px;border-radius:50%;}
+
+.editbar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:6px;
+  z-index:30;
+}
+.editbtn{
+  flex:1;
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+  padding:10px 4px;
+  border-radius:8px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.editbtn.secondary{
+  background:var(--card);
+  color:var(--ink);
+}
+
+.modal-overlay{
+  position:fixed;inset:0;background:var(--scrim);
+  z-index:40;display:none;align-items:flex-end;justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--paper);
+  width:100%;max-width:640px;
+  border-radius:16px 16px 0 0;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  max-height:80vh;overflow-y:auto;position:relative;
+}
+.modal h3{
+  font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0 0 4px;
+}
+.modal .modal-sub{font-size:12px;color:var(--ink-soft);margin-bottom:14px;}
+.modal input, .modal select{
+  width:100%;
+  font-family:'Source Sans 3',sans-serif;
+  font-size:15px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.modal-actions{display:flex;gap:10px;margin-top:6px;}
+.modal-actions button{
+  flex:1;
+  font-family:'Space Mono',monospace;
+  font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+  padding:11px;border-radius:8px;border:1px solid var(--ink);cursor:pointer;
+}
+.btn-primary{background:var(--ink);color:var(--paper);}
+.btn-secondary{background:transparent;color:var(--ink);}
+
+.scope-choice{
+  display:flex;flex-direction:column;gap:8px;margin-bottom:12px;
+}
+.scope-opt{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:10px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);cursor:pointer;font-size:13px;
+}
+.scope-opt.selected{border-color:var(--ink);background:var(--sel);}
+.scope-opt b{display:block;font-size:13px;margin-bottom:2px;}
+.scope-opt span{font-size:11.5px;color:var(--ink-soft);}
+
+.registrylist{margin-top:8px;}
+.reg-item{
+  display:block;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;
+}
+.reg-item .nm{font-weight:600;}
+.reg-item .pl{font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.4;}
+.reg-item .mix{font-size:11.5px;margin-top:4px;line-height:1.4;}
+.reg-item .mix.ok{color:#2f7a4e;}
+.reg-item .mix.warn{color:var(--warn);}
+.reg-tag{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.03em;
+  padding:1px 6px;border-radius:8px;background:var(--pill);color:var(--ink-soft);
+  text-transform:lowercase;margin-left:6px;
+}
+.stk-h{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 4px;}
+.close-x{
+  position:absolute;top:14px;right:16px;
+  font-family:'Space Mono',monospace;font-size:20px;color:var(--ink-soft);
+  cursor:pointer;line-height:1;
+}
+.footnote{
+  text-align:center;font-size:11px;color:var(--ink-soft);
+  margin-top:20px;font-family:'Space Mono',monospace;
+}
+</style>
+
+<div class="topbar">
+  <div class="brand">Skin Lab <span class="sub">Skincare Routine</span></div>
+  <div class="periodpicker" id="periodpicker"></div>
+</div>
+
+<div class="cardwrap">
+  <div class="cardhead">
+    <div class="theme" id="theme"></div>
+    <div class="goal" id="goal"></div>
+  </div>
+  <div class="rail">
+    <div class="rail-track"><div class="rail-line"></div></div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="footnote">Tap any product name to edit it — everywhere it appears, or just here.</div>
+</div>
+
+<div class="editbar">
+  <button class="editbtn secondary" id="registryBtn">Product Index</button>
+  <button class="editbtn secondary" id="compatBtn">Pairing Guide</button>
+  <button class="editbtn" id="resetBtn">Reset</button>
+</div>
+
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <div class="modal-sub" id="confirmMsg"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="confirmNo">Cancel</button>
+      <button class="btn-primary" id="confirmYes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editOverlay">
+  <div class="modal">
+    <div class="close-x" id="editClose">&times;</div>
+    <h3>Edit Product</h3>
+    <div class="modal-sub" id="editStepLabel"></div>
+    <input type="text" id="editInput" />
+    <div class="scope-choice" id="scopeChoice"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="editCancel">Cancel</button>
+      <button class="btn-primary" id="editSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="registryOverlay">
+  <div class="modal">
+    <div class="close-x" id="registryClose">&times;</div>
+    <h3>Product Index</h3>
+    <div class="modal-sub">Every product in her rotation: what it's for, and what not to combine it with.</div>
+    <div class="registrylist" id="registryList"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="compatOverlay">
+  <div class="modal">
+    <div class="close-x" id="compatClose">&times;</div>
+    <h3>Pairing Guide</h3>
+    <div class="modal-sub">What works together, what needs its own night, and the hard rules behind the routine.</div>
+
+    <div style="margin-bottom:18px;">
+      <div style="font-weight:600;margin-bottom:6px;">Hard walls — never same session</div>
+      <div style="font-size:14px;line-height:1.5;opacity:0.85;">
+        <b>Vitamin C + Azelaic Acid</b> — kept apart by the AM/PM split. Vitamin C mornings, Azelaic Acid nights, never combined.<br>
+        <b>Two exfoliating pads, same night</b> — the Anua Heartleaf pad and the Some By Mi pad alternate weekly on Reset Night. Never both.<br>
+        <b>An exfoliating pad + Azelaic Acid, same night</b> — Reset Night replaces Azelaic Night that week; it never adds onto it.
+      </div>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <div style="font-weight:600;margin-bottom:6px;">Fine together, no limit</div>
+      <div style="font-size:14px;line-height:1.5;opacity:0.85;">
+        Centella Ampoule, Inkey List Ectoin, and the Skinfood Carrot Carotene Calming Pad have no active ingredients — they layer in anywhere, any night, including alongside Azelaic Acid.<br>
+        Medicube Peptide Serum buffers Azelaic Acid and supports repair on Reset Night — it's fine on both.
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:600;margin-bottom:6px;">Reset Night rule</div>
+      <div style="font-size:14px;line-height:1.5;opacity:0.85;">One exfoliation source per Reset Night — the Prequel Glycolic Cleanser (brief, rinse-off) plus one leave-on pad (Anua or Some By Mi, alternating). That's the full exfoliating dose for the week; skip the pad if a breakout is actively inflamed.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_DATA = {
+  "am":{"period":"AM","theme":"Calm & Protect Morning","goal":"Calm inflammation, protect with antioxidants, keep the barrier supported.","steps":[
+    {"category":"cleanse","name":"Rinse","tag":"Cleanse","product":"Rinse with lukewarm water","notes":[]},
+    {"category":"tone","name":"Toner","tag":"Tone · 15–30s","product":"Acwell Licorice pH Balancing Toner","notes":[]},
+    {"category":"treat","name":"Centella Ampoule","tag":"Treat","product":"SKIN1004 Madagascar Centella Ampoule","notes":["Calming prep before Vitamin C."]},
+    {"category":"brighten","name":"Vitamin C","tag":"Brighten","product":"Vitamin C serum","notes":["Antioxidant protection, helps fade post-acne marks.","AM only — don't pair with Azelaic Acid same session."]},
+    {"category":"hydrate","name":"Ectoin","tag":"Hydrate","product":"Inkey List Ectoin","notes":["Barrier support, especially on active-prone skin."]},
+    {"category":"seal","name":"Moisturizer","tag":"Seal","product":"Vanicream Moisturizer","notes":[]},
+    {"category":"seal","name":"SPF","tag":"Seal · not optional","product":"Neutrogena Face Sunscreen","notes":["Non-negotiable daily, especially with azelaic acid and Vitamin C in rotation."]}
+  ]},
+  "azelaic":{"period":"Azelaic Night","theme":"Azelaic Repair Night","goal":"Target acne & post-acne marks with azelaic acid — buffer well, protect the barrier. Nightly, except Reset Night.","steps":[
+    {"category":"cleanse","name":"Cleanse","tag":"Cleanse","product":"CeraVe Gentle Cleanser","notes":["Not the glycolic cleanser — save that for weekly reset night."]},
+    {"category":"tone","name":"Toner","tag":"Tone · 15–30s","product":"I'm From Mugwort Toner","notes":[]},
+    {"category":"hydrate","name":"Calming Pad","tag":"Hydrate · optional","product":"Skinfood Carrot Carotene Calming Water Pad","notes":["Use in place of or after toner on extra red/irritated nights — no actives, no conflicts."]},
+    {"category":"hydrate","name":"Centella Ampoule","tag":"Hydrate · optional","product":"SKIN1004 Madagascar Centella Ampoule","notes":["If skin needs extra calm before the active."]},
+    {"category":"brighten","name":"Azelaic Acid","tag":"Brighten · main active","product":"Azelaic Acid","notes":["Main active — acne + post-acne marks + gentle exfoliation."]},
+    {"category":"hydrate","name":"Peptide Serum","tag":"Hydrate","product":"Medicube Peptide Serum","notes":["Buffers the active, supports repair."]},
+    {"category":"seal","name":"Moisturizer","tag":"Seal","product":"Vanicream Moisturizer","notes":[]}
+  ]},
+  "reset":{"period":"Reset Night","theme":"Gentle Reset","goal":"Weekly gentle exfoliation — never combine with Azelaic Acid or Vitamin C the same night. Once weekly, replaces Azelaic Night.","steps":[
+    {"category":"cleanse","name":"Cleanse","tag":"Cleanse","product":"Prequel Glycolic Acid Cleanser","notes":["This night's exfoliation source #1 — rinse-off, short contact."]},
+    {"category":"treat","name":"Weekly Pad","tag":"Treat · alternate","product":"Anua Heartleaf 77% Clear Pad (PHA, gentle) — or Some By Mi AHA/BHA/PHA (stronger)","notes":["Alternate weekly — don't use both same night. Skip if breakout is inflamed."]},
+    {"category":"tone","name":"Toner","tag":"Tone · 15–30s","product":"I'm From Mugwort Toner — or Acwell Licorice pH Balancing","notes":[]},
+    {"category":"hydrate","name":"Centella Ampoule","tag":"Hydrate","product":"SKIN1004 Madagascar Centella Ampoule","notes":["Essential buffer after exfoliation — not optional tonight."]},
+    {"category":"hydrate","name":"Peptide Serum","tag":"Hydrate","product":"Medicube Peptide Serum","notes":["Supports repair on a resurfacing night."]},
+    {"category":"hydrate","name":"Ectoin","tag":"Hydrate","product":"Inkey List Ectoin","notes":["Extra barrier repair for a resurfacing night."]},
+    {"category":"seal","name":"Moisturizer","tag":"Seal","product":"Vanicream Moisturizer","notes":[]}
+  ]}
+};
+
+const PRODUCT_INDEX = [
+  ["CeraVe Gentle Cleanser","cleanse","Gentle, fragrance-free rinse-off cleanser.","No conflicts — always the first step.","ok"],
+  ["Prequel Glycolic Acid Cleanser","cleanse","Exfoliating cleanser — Reset Night only.","Don't use on Azelaic nights — exfoliation stays on Reset Night.","warn"],
+  ["Acwell Licorice pH Balancing Toner","tone","Soothing, brightening, pH-balancing.","No conflicts — alternates with Mugwort Toner.","ok"],
+  ["I'm From Mugwort Toner","tone","Calming, anti-inflammatory toner.","No conflicts — alternates with Acwell Toner.","ok"],
+  ["Skinfood Carrot Carotene Calming Water Pad","tone","Soothing, hydrating — no active ingredients.","No conflicts — safe any night, even with Azelaic Acid.","ok"],
+  ["SKIN1004 Centella Ampoule","treat","Calms redness, supports the barrier.","No conflicts — safe daily, mandatory on Reset Night.","ok"],
+  ["Vitamin C Serum","treat","Antioxidant — fades post-acne marks.","AM only — don't pair with Azelaic Acid same session.","warn"],
+  ["Azelaic Acid","treat","Main PM active — acne & post-acne marks.","Don't pair with Vitamin C or an exfoliating pad same night.","warn"],
+  ["Anua Heartleaf 77% Clear Pad (PHA)","treat","Gentle exfoliation — Reset Night only.","Alternate with Some By Mi pad — never both the same night.","warn"],
+  ["Some By Mi AHA/BHA/PHA Pad","treat","Stronger exfoliation — Reset Night only.","Alternate with Anua pad — never both, never on Azelaic nights.","warn"],
+  ["Inkey List Ectoin","hydrate","Barrier repair, anti-irritant.","No conflicts — layers with anything, any routine.","ok"],
+  ["Medicube Peptide Serum","hydrate","Repair support — buffers Azelaic Acid.","PM only — pairs well with Azelaic Acid and on Reset Night.","ok"],
+  ["Vanicream Moisturizer","seal","Fragrance-free barrier moisturizer.","No conflicts — always last before SPF (AM) or last step (PM).","ok"],
+  ["Neutrogena Face Sunscreen","seal","Daily broad-spectrum SPF.","AM only — always the final step, non-negotiable.","warn"]
+];
+
+const CAT_LABEL = {cleanse:"Cleanse",tone:"Tone",treat:"Treat",brighten:"Brighten",hydrate:"Hydrate",seal:"Seal"};
+const PERIOD_ORDER = ["am","azelaic","reset"];
+const PERIOD_LABEL = {am:"AM",azelaic:"Azelaic Night",reset:"Reset Night"};
+
+const DATA_VERSION = 1;
+let routineData = null;
+let currentPeriod = "am";
+let editContext = null;
+
+async function loadData(){
+  try{
+    const raw = localStorage.getItem('apothecary-data');
+    const savedVersion = parseInt(localStorage.getItem('apothecary-version') || '0', 10);
+    if(!raw || savedVersion !== DATA_VERSION) throw new Error('stale or missing data');
+    routineData = JSON.parse(raw);
+  }catch(e){
+    routineData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    saveData(true);
+  }
+}
+function saveData(silent){
+  try{
+    localStorage.setItem('apothecary-data', JSON.stringify(routineData));
+    localStorage.setItem('apothecary-version', String(DATA_VERSION));
+    if(!silent) showStatus('Saved.', false);
+    return true;
+  }catch(e){
+    if(!silent) showStatus("Couldn't save — your browser's storage may be full or blocked.", true);
+    return false;
+  }
+}
+
+let statusTimer = null;
+function showStatus(msg, isError){
+  let el = document.getElementById('statusBanner');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'statusBanner';
+    el.style.position = 'fixed';
+    el.style.top = '0';
+    el.style.left = '0';
+    el.style.right = '0';
+    el.style.zIndex = '50';
+    el.style.padding = '10px 16px';
+    el.style.fontFamily = "'Space Mono',monospace";
+    el.style.fontSize = '12px';
+    el.style.textAlign = 'center';
+    document.body.appendChild(el);
+  }
+  el.style.background = isError ? '#7a3650' : '#3f5346';
+  el.style.color = '#f6f1e7';
+  el.textContent = msg;
+  el.style.display = 'block';
+  if(statusTimer) clearTimeout(statusTimer);
+  statusTimer = setTimeout(()=>{ el.style.display = 'none'; }, 4000);
+}
+
+function askConfirm(msg, yesLabel){
+  return new Promise(resolve=>{
+    const ov=document.getElementById('confirmOverlay');
+    document.getElementById('confirmMsg').textContent=msg;
+    document.getElementById('confirmYes').textContent=yesLabel||'Confirm';
+    const done=v=>{ov.classList.remove('open');resolve(v);};
+    document.getElementById('confirmYes').onclick=()=>done(true);
+    document.getElementById('confirmNo').onclick=()=>done(false);
+    ov.classList.add('open');
+  });
+}
+
+function renderPeriodPicker(){
+  const el = document.getElementById('periodpicker');
+  el.innerHTML = '';
+  PERIOD_ORDER.forEach(p=>{
+    const b = document.createElement('button');
+    b.className = 'period-btn' + (p===currentPeriod ? ' active':'');
+    b.textContent = PERIOD_LABEL[p];
+    b.onclick = ()=>{ currentPeriod = p; renderPeriodPicker(); renderCard(); };
+    el.appendChild(b);
+  });
+}
+
+function renderCard(){
+  const card = routineData[currentPeriod];
+  document.getElementById('theme').textContent = card.theme;
+  document.getElementById('goal').innerHTML = '<b>Goal</b>' + card.goal;
+
+  const stepsEl = document.getElementById('steps');
+  stepsEl.innerHTML = '';
+  card.steps.forEach((step, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'step';
+    div.setAttribute('data-cat', step.category);
+    let notesHtml = '';
+    step.notes.forEach(n=>{ notesHtml += `<div class="step-note">${n}</div>`; });
+    const isFirst = idx === 0;
+    const isLast = idx === card.steps.length - 1;
+    div.innerHTML = `
+      <div class="step-row">
+        <div class="step-name">${step.name}</div>
+        <div class="step-tag">${step.tag}</div>
+      </div>
+      <div class="step-product" data-idx="${idx}">${step.product}</div>
+      ${notesHtml}
+      <div class="step-controls">
+        <button class="step-ctrl-btn" data-action="up" ${isFirst ? 'disabled' : ''} aria-label="Move up">&#8593;</button>
+        <button class="step-ctrl-btn" data-action="down" ${isLast ? 'disabled' : ''} aria-label="Move down">&#8595;</button>
+        <button class="step-ctrl-btn step-delete-btn" data-action="delete" aria-label="Delete step">Delete</button>
+      </div>
+    `;
+    div.querySelector('.step-product').onclick = ()=> openEdit(currentPeriod, idx);
+    div.querySelector('[data-action="up"]').onclick = ()=> moveStep(currentPeriod, idx, -1);
+    div.querySelector('[data-action="down"]').onclick = ()=> moveStep(currentPeriod, idx, 1);
+    div.querySelector('[data-action="delete"]').onclick = ()=> deleteStep(currentPeriod, idx);
+    stepsEl.appendChild(div);
+  });
+
+  renderLegend(card);
+}
+
+async function moveStep(cardKey, idx, direction){
+  const steps = routineData[cardKey].steps;
+  const newIdx = idx + direction;
+  if(newIdx < 0 || newIdx >= steps.length) return;
+  const tmp = steps[idx];
+  steps[idx] = steps[newIdx];
+  steps[newIdx] = tmp;
+  saveData(true);
+  renderCard();
+}
+
+async function deleteStep(cardKey, idx){
+  const step = routineData[cardKey].steps[idx];
+  if(!(await askConfirm(`Delete "${step.name}" from this routine?`, 'Delete'))) return;
+  routineData[cardKey].steps.splice(idx, 1);
+  saveData(true);
+  renderCard();
+  showStatus('Step deleted.', false);
+}
+
+function renderLegend(card){
+  const cats = [...new Set(card.steps.map(s=>s.category))];
+  const order = ['cleanse','tone','brighten','treat','hydrate','seal'];
+  const el = document.getElementById('legend');
+  el.innerHTML = '';
+  order.filter(c=>cats.includes(c)).forEach(c=>{
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<span class="legend-dot" style="background:var(--${c})"></span>${CAT_LABEL[c]}`;
+    el.appendChild(item);
+  });
+}
+
+function findMatches(productText){
+  const matches = [];
+  for(const key in routineData){
+    routineData[key].steps.forEach((s, idx)=>{
+      if(s.product === productText) matches.push({key, idx});
+    });
+  }
+  return matches;
+}
+
+function openEdit(cardKey, stepIdx){
+  editContext = {cardKey, stepIdx};
+  const step = routineData[cardKey].steps[stepIdx];
+  document.getElementById('editStepLabel').textContent = `${PERIOD_LABEL[cardKey]} — ${step.name}`;
+  document.getElementById('editInput').value = step.product;
+
+  const matches = findMatches(step.product);
+  const scopeEl = document.getElementById('scopeChoice');
+  scopeEl.innerHTML = '';
+  if(matches.length > 1){
+    const optAll = document.createElement('div');
+    optAll.className = 'scope-opt selected';
+    optAll.dataset.scope = 'all';
+    optAll.innerHTML = `<div><b>Update everywhere (${matches.length} steps)</b><span>This exact product appears on ${matches.length} steps across her routines. Change all of them at once.</span></div>`;
+    const optOne = document.createElement('div');
+    optOne.className = 'scope-opt';
+    optOne.dataset.scope = 'one';
+    optOne.innerHTML = `<div><b>Just this step</b><span>Only update ${PERIOD_LABEL[cardKey]} — ${step.name}.</span></div>`;
+    [optAll, optOne].forEach(o=>{
+      o.onclick = ()=>{
+        scopeEl.querySelectorAll('.scope-opt').forEach(x=>x.classList.remove('selected'));
+        o.classList.add('selected');
+      };
+    });
+    scopeEl.appendChild(optAll);
+    scopeEl.appendChild(optOne);
+  }
+
+  document.getElementById('editOverlay').classList.add('open');
+}
+
+async function saveEdit(){
+  const newVal = document.getElementById('editInput').value.trim();
+  if(!newVal){ return; }
+  const {cardKey, stepIdx} = editContext;
+  const oldVal = routineData[cardKey].steps[stepIdx].product;
+  const scopeEl = document.getElementById('scopeChoice');
+  const selected = scopeEl.querySelector('.scope-opt.selected');
+  const scope = selected ? selected.dataset.scope : 'one';
+
+  if(scope === 'all'){
+    const matches = findMatches(oldVal);
+    matches.forEach(m=>{ routineData[m.key].steps[m.idx].product = newVal; });
+  } else {
+    routineData[cardKey].steps[stepIdx].product = newVal;
+  }
+  closeEdit();
+  renderCard();
+  saveData();
+}
+
+function closeEdit(){
+  document.getElementById('editOverlay').classList.remove('open');
+  editContext = null;
+}
+
+function renderRegistry(){
+  const el = document.getElementById('registryList');
+  el.innerHTML = '';
+  PRODUCT_INDEX.forEach(([name, cat, what, mix, mixClass])=>{
+    const item = document.createElement('div');
+    item.className = 'reg-item';
+    item.innerHTML = `<span class="nm">${name}</span><span class="reg-tag">${CAT_LABEL[cat]}</span>
+      <div class="pl">${what}</div>
+      <div class="mix ${mixClass}">${mix}</div>`;
+    el.appendChild(item);
+  });
+}
+
+async function resetToDefault(){
+  if(!(await askConfirm('Reset her routines to the Cabinet defaults? This undoes any edits.', 'Reset'))) return;
+  routineData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  await saveData();
+  renderCard();
+}
+
+function renderAll(){
+  renderPeriodPicker();
+  renderCard();
+}
+
+document.getElementById('editClose').onclick = closeEdit;
+document.getElementById('editCancel').onclick = closeEdit;
+document.getElementById('editSave').onclick = saveEdit;
+document.getElementById('registryBtn').onclick = ()=>{ renderRegistry(); document.getElementById('registryOverlay').classList.add('open'); };
+document.getElementById('registryClose').onclick = ()=> document.getElementById('registryOverlay').classList.remove('open');
+document.getElementById('compatBtn').onclick = ()=>{ document.getElementById('compatOverlay').classList.add('open'); };
+document.getElementById('compatClose').onclick = ()=> document.getElementById('compatOverlay').classList.remove('open');
+document.getElementById('resetBtn').onclick = resetToDefault;
+
+document.querySelectorAll('.modal-overlay').forEach(o=> o.addEventListener('click', e=>{ if(e.target===o) o.classList.remove('open'); }));
+
+(async ()=>{
+  await loadData();
+  renderAll();
+})();
+</script>
+</body>
+</html>
